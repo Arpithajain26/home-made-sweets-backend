@@ -1,0 +1,207 @@
+import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+// 1. Updated Product Schema with ALL fields
+const productSchema = new mongoose.Schema({
+  id: { type: String, required: true },
+  emoji: String,
+  category: String,
+  nameKn: String,
+  nameEn: String,
+  labelEn: String,
+  price: Number,
+  allergen: String,
+  allergenKn: String,
+  desc: String,
+  descKn: String,
+  badge: String,
+  rating: Number,
+  reviewsCount: Number,
+  imageUrl: String,
+});
+
+const Product = mongoose.model('Product', productSchema);
+
+// 2. Updated sweetsCatalog with rich item data
+const sweetsCatalog = [
+  {
+    id: 'sw-1',
+    emoji: '🟡',
+    category: 'sweet',
+    nameKn: 'ಶೇಂಗಾ ಉಂಡಿ',
+    nameEn: 'Shenga Undi',
+    labelEn: 'Peanut Ladoo',
+    price: 149,
+    allergen: 'Peanuts',
+    allergenKn: 'ಶೇಂಗಾ ಹೊಂದಿದೆ',
+    desc: 'Freshly roasted peanuts bound with jaggery & cardamom into soft, crumbly ladoos.',
+    descKn: 'ತಾಜಾ ಹುರಿದ ಶೇಂಗಾ, ಬೆಲ್ಲ ಮತ್ತು ಏಲಕ್ಕಿಯಿಂದ ತಯಾರಿಸಿದ ಮೃದು ಉಂಡಿ.',
+    badge: 'Bestseller',
+    rating: 4.8,
+    reviewsCount: 156,
+    imageUrl: '/images/shenga_undi.jpg',
+  },
+  {
+    id: 'sw-2',
+    emoji: '⚪',
+    category: 'sweet',
+    nameKn: 'ರವೆ ಉಂಡಿ',
+    nameEn: 'Rave Undi',
+    labelEn: 'Rava Ladoo',
+    price: 129,
+    allergen: 'Gluten, Dairy',
+    allergenKn: 'ಗ್ಲೂಟೆನ್, ಡೈರಿ ಹೊಂದಿದೆ',
+    desc: 'Golden semolina roasted in ghee, sweetened with sugar and coconut — melt-in-mouth goodness.',
+    descKn: 'ತುಪ್ಪದಲ್ಲಿ ಹುರಿದ ರವೆ, ಸಕ್ಕರೆ ಮತ್ತು ತೆಂಗಿನಕಾಯಿಯಿಂದ ತಯಾರಿಸಿದ ರುಚಿಕರ ಉಂಡಿ.',
+    rating: 4.6,
+    reviewsCount: 89,
+    imageUrl: '/images/rave_undi.jpg',
+  },
+  {
+    id: 'sw-3',
+    emoji: '🤍',
+    category: 'sweet',
+    nameKn: 'ಕೊಬ್ಬರಿ ಉಂಡಿ',
+    nameEn: 'Kobbari Undi',
+    labelEn: 'Coconut Ladoo',
+    price: 139,
+    allergen: 'Dairy',
+    allergenKn: 'ಡೈರಿ ಹೊಂದಿದೆ',
+    desc: 'Freshly grated coconut cooked with jaggery and cardamom, rolled into aromatic balls.',
+    descKn: 'ತಾಜಾ ತೆಂಗಿನಕಾಯಿ, ಬೆಲ್ಲ ಮತ್ತು ಏಲಕ್ಕಿಯಿಂದ ಮಾಡಿದ ಸುಗಂಧಭರಿತ ಉಂಡಿ.',
+    rating: 4.7,
+    reviewsCount: 112,
+    imageUrl: '/images/kobbari_undi.jpg',
+  },
+  {
+    id: 'sw-4',
+    emoji: '🟤',
+    category: 'sweet',
+    nameKn: 'ಉದ್ದಿನ ಉಂಡಿ',
+    nameEn: 'Uddina Undi',
+    labelEn: 'Urad Dal Ladoo',
+    price: 159,
+    allergen: 'Dairy',
+    allergenKn: 'ಡೈರಿ ಹೊಂದಿದೆ',
+    desc: 'Slow-roasted urad dal flour blended with ghee, sugar and a hint of cardamom.',
+    descKn: 'ನಿಧಾನವಾಗಿ ಹುರಿದ ಉದ್ದಿನ ಹಿಟ್ಟು, ತುಪ್ಪ ಮತ್ತು ಏಲಕ್ಕಿಯಿಂದ ತಯಾರಿಸಿದ ಉಂಡಿ.',
+    rating: 4.9,
+    reviewsCount: 201,
+    imageUrl: '/images/uddina_undi.jpg',
+  },
+  {
+    id: 'sw-5',
+    emoji: '🔷',
+    category: 'sweet',
+    nameKn: 'ಶಂಕರಪಾಳಿ',
+    nameEn: 'Shankarapali',
+    labelEn: 'Sweet Diamond Bites',
+    price: 119,
+    allergen: 'Gluten, Dairy',
+    allergenKn: 'ಗ್ಲೂಟೆನ್, ಡೈರಿ ಹೊಂದಿದೆ',
+    desc: 'Crispy deep-fried dough diamonds sweetened with sugar — a festive Diwali classic.',
+    descKn: 'ಕರಿದ ಮೈದಾ ವಜ್ರಾಕಾರದ ತಿಂಡಿ — ದೀಪಾವಳಿ ಹಬ್ಬದ ವಿಶೇಷ.',
+    rating: 4.5,
+    reviewsCount: 67,
+    imageUrl: '/images/shankarapali.jpg',
+  },
+  {
+    id: 'sw-6',
+    emoji: '🟠',
+    category: 'sweet',
+    nameKn: 'ಶೇಂಗಾ ಹೋಳಿಗೆ',
+    nameEn: 'Shenga Holige',
+    labelEn: 'Peanut Obbattu',
+    price: 189,
+    allergen: 'Peanuts, Gluten',
+    allergenKn: 'ಶೇಂಗಾ, ಗ್ಲೂಟೆನ್ ಹೊಂದಿದೆ',
+    desc: 'Thin whole-wheat flatbread stuffed with sweet peanut-jaggery filling — a Karnataka favourite.',
+    descKn: 'ಶೇಂಗಾ ಮತ್ತು ಬೆಲ್ಲದ ತುಂಬಿದ ತೆಳ್ಳನೆಯ ಗೋಧಿ ಹೋಳಿಗೆ — ಕರ್ನಾಟಕದ ಸ್ವಾದ.',
+    badge: 'Customer Fave',
+    rating: 4.9,
+    reviewsCount: 310,
+    imageUrl: '/images/shenga_holige.jpg',
+  },
+  {
+    id: 'sw-7',
+    emoji: '🌰',
+    category: 'sweet',
+    nameKn: 'ಎಳ್ಳಿನ ಹೋಳಿಗೆ',
+    nameEn: 'Ellina Holige',
+    labelEn: 'Sesame Til Holige',
+    price: 179,
+    allergen: 'Sesame, Gluten',
+    allergenKn: 'ಎಳ್ಳು, ಗ್ಲೂಟೆನ್ ಹೊಂದಿದೆ',
+    desc: 'Toasted sesame seeds and jaggery encased in a soft, golden flatbread — earthy and sweet.',
+    descKn: 'ಹುರಿದ ಎಳ್ಳು ಮತ್ತು ಬೆಲ್ಲದ ತುಂಬಿದ ಮೃದುವಾದ ಹೋಳಿಗೆ.',
+    rating: 4.6,
+    reviewsCount: 95,
+    imageUrl: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&q=80',
+  },
+  {
+    id: 'sw-8',
+    emoji: '🥟',
+    category: 'sweet',
+    nameKn: 'ಕರಚಿಕಾಯಿ',
+    nameEn: 'Karachikai',
+    labelEn: 'Sweet Dumpling / Gujia',
+    price: 199,
+    allergen: 'Gluten, Dairy, Nuts',
+    allergenKn: 'ಗ್ಲೂಟೆನ್, ಡೈರಿ, ಒಣಹಣ್ಣುಗಳು ಹೊಂದಿದೆ',
+    desc: 'Crispy fried dumplings filled with coconut, jaggery and dry fruits — irresistibly festive.',
+    descKn: 'ತೆಂಗಿನಕಾಯಿ, ಬೆಲ್ಲ ಮತ್ತು ಒಣಹಣ್ಣುಗಳ ತುಂಬಿದ ಕರಿದ ಕರಚಿಕಾಯಿ.',
+    rating: 4.8,
+    reviewsCount: 142,
+    imageUrl: 'https://images.unsplash.com/photo-1589301760014-d929f39ce9b1?w=500&q=80',
+  },
+  {
+    id: 'sv-1',
+    emoji: '🌶️',
+    category: 'savory',
+    nameKn: 'ಖಾರದ ಪುರಿ',
+    nameEn: 'Kharada Puri',
+    labelEn: 'Spicy Masala Murmura',
+    price: 89,
+    allergen: 'Spices',
+    allergenKn: 'ಮಸಾಲೆ ಹೊಂದಿದೆ',
+    desc: 'Puffed rice tossed with peanuts, curry leaves, mustard and a fiery spice blend — addictive crunch.',
+    descKn: 'ಶೇಂಗಾ, ಕರಿಬೇವು ಮತ್ತು ಖಾರದ ಮಸಾಲೆಯೊಂದಿಗೆ ಬೆರೆಸಿದ ಖಾರದ ಮುರ್ಮುರ.',
+    rating: 4.7,
+    reviewsCount: 128,
+    imageUrl: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&q=80',
+  },
+  {
+    id: 'sv-2',
+    emoji: '🌀',
+    category: 'savory',
+    nameKn: 'ಚಕ್ಕುಲಿ',
+    nameEn: 'Chakkuli',
+    labelEn: 'Murukku / Chakli',
+    price: 109,
+    allergen: 'Gluten, Sesame',
+    allergenKn: 'ಗ್ಲೂಟೆನ್, ಎಳ್ಳು ಹೊಂದಿದೆ',
+    desc: 'Crispy spiral rice-flour snack seasoned with cumin, sesame and a pinch of asafoetida.',
+    descKn: 'ಜೀರಿಗೆ, ಎಳ್ಳು ಮತ್ತು ಹಿಂಗಿನಿಂದ ಸುವಾಸಿತ ಗರಿಗರಿ ಚಕ್ಕುಲಿ.',
+    badge: 'New',
+    rating: 4.8,
+    reviewsCount: 185,
+    imageUrl: '/images/chakkuli.jpg',
+  }
+];
+
+const seedDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    await Product.deleteMany({}); // Clears old data
+    await Product.insertMany(sweetsCatalog);
+    console.log('✅ Catalog successfully seeded to MongoDB!');
+    process.exit(0);
+  } catch (err) {
+    console.error('❌ Error seeding database:', err);
+    process.exit(1);
+  }
+};
+
+seedDB();
