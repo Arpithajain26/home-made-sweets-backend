@@ -165,7 +165,8 @@ app.post("/api/payment/create-order", async (req, res) => {
       key: process.env.RAZORPAY_KEY_ID || "rzp_test_TGakiCn3THN42i",
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    const errorMessage = error.error ? error.error.description : error.message;
+    res.status(500).json({ message: errorMessage || "Payment order creation failed" });
   }
 });
 
